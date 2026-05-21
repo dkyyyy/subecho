@@ -1,0 +1,51 @@
+[package]
+name = "subecho"
+version = "0.1.0"
+description = "SubEcho — Real-time subtitle & translation for system audio"
+authors = ["subecho"]
+edition = "2021"
+
+[lib]
+name = "subecho_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-decorum = "1.1.1"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+window-vibrancy = "0.5"
+
+# serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# async + concurrency
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+
+# audio capture
+cpal = "0.15"
+rubato = "0.16"
+
+# ASR — whisper.cpp via Rust bindings
+whisper-rs = "0.16"
+
+# utils
+anyhow = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
